@@ -1,0 +1,13 @@
+/.icontrol-privat/
+/marshydro_icontrol_coding_prompt.txt
+/dist/
+/.venv/
+__pycache__/
+*.py[cod]
+.env
+*.apk
+*.pcap
+*.pcapng
+*.btsnoop
+*.pem
+*.key

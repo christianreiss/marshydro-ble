@@ -1,0 +1,1 @@
+{"method":"getDevSta","pid":"EXAMPLE","pcode":0,"uid":"DEMO","UTC":1001,"code":200,"msg":"ok","data":{"ps4":{"psmode":0,"O1":{"modeType":3,"on":1},"O2":{"on":0},"O3":{"on":0},"O4":{"on":0}},"sensor":{"temp":24.5,"humi":58.6,"vpd":1.27},"light":{"level":0},"light2":{"level":0},"blower":{"modeType":13,"level":0},"fan":{"level":0}}}

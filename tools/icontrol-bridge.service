@@ -1,0 +1,29 @@
+# Example for /etc/systemd/system/icontrol-bridge.service
+# Runs as root because gatttool opens the Bluetooth adapter directly through HCI and L2CAP. The hardening below
+# still restricts file access, privileges and address families as far as gatttool tolerates.
+# -I keeps the script directory off the search path. ble_bridge.py puts its own directory at the front itself.
+[Unit]
+Description=Mars Hydro iControl: BLE to MQTT for Home Assistant
+Wants=bluetooth.service network-online.target
+After=bluetooth.service network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -I -S -B /opt/icontrol/ble_bridge.py --config /etc/icontrol/bridge.conf --execute
+Restart=always
+RestartSec=10
+KillSignal=SIGTERM
+TimeoutStopSec=15
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+LockPersonality=yes
+RestrictRealtime=yes
+RestrictAddressFamilies=AF_UNIX AF_BLUETOOTH AF_NETLINK AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

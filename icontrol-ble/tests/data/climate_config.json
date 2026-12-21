@@ -1,0 +1,63 @@
+{
+  "method": "getConfigFile",
+  "pid": "EXAMPLE",
+  "UTC": 1001,
+  "code": 200,
+  "data": {
+    "configFile": {
+      "target": {
+        "dayTime": {
+          "startTime": 28800,
+          "endTime": 72000
+        },
+        "temp": {
+          "targetDay": 25,
+          "targetNight": 20,
+          "deadband": 2
+        },
+        "humi": {
+          "targetDay": 60,
+          "targetNight": 50,
+          "deadband": 10
+        },
+        "co2": {
+          "targetDay": 700,
+          "targetNight": null,
+          "deadband": 75
+        }
+      },
+      "device": {
+        "light": {
+          "mLevel": 30,
+          "timePeriod": [
+            {
+              "enabled": 1,
+              "startTime": 28800,
+              "endTime": 72000,
+              "weekmask": 127,
+              "brightness": 30
+            }
+          ]
+        },
+        "dehumidifier": {
+          "modeType": 4,
+          "mOnOff": 1
+        },
+        "ps4": {
+          "O1": {
+            "mOnOff": 1
+          },
+          "O4": {
+            "modeType": 3,
+            "cycleTime": {
+              "weekmask": 127,
+              "openDur": 17,
+              "closeDur": 43,
+              "times": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+> HCI Event: LE Meta Event (0x3e)
+      LE Advertising Report (0x02)
+        Event type: Connectable undirected - ADV_IND (0x00)
+        Address type: Public (0x00)
+        Address: 00:00:00:00:00:01
+        Name (complete): MH-CB43
+        RSSI: -64 dBm
+        Event type: Scan response - SCAN_RSP (0x04)
+        Address type: Public (0x00)
+        Address: 00:00:00:00:00:01
+> HCI Event: LE Meta Event (0x3e)
+      LE Advertising Report (0x02)
+        Event type: Non connectable undirected - ADV_NONCONN_IND (0x03)
+        Address type: Random (0x01)
+        Address: 00:00:00:00:00:02
+        Name (complete): Test
+@ MGMT Event: Device Found (0x0012)
+        Name (complete): Must not alter the previous report

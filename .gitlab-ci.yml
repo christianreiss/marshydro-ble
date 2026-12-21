@@ -1,0 +1,18 @@
+stages:
+  - test
+
+offline-acceptance:
+  stage: test
+  tags:
+    - icontrol-offline
+  variables:
+    GIT_DEPTH: "0"
+  script:
+    - python3 -I -S tools/package.py
+    - sh tools/acceptance.sh
+  artifacts:
+    name: "icontrol-$CI_COMMIT_SHORT_SHA"
+    paths:
+      - dist/icontrol-source.tar.gz
+      - dist/icontrol.bundle
+      - dist/SHA256SUMS

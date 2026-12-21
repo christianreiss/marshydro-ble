@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<hierarchy>
+  <node package="com.marspro.meizhi" content-desc="M&#x200b;H-CB43-EXAMPLE"/>
+  <node package="com.marspro.meizhi" content-desc="Dashboard"/>
+  <node package="com.marspro.meizhi" content-desc="Temperatur&#10;24.5&#10;°C&#10;Feuchtigkeit&#10;58,2&#10;%&#10;VPD&#10;--"/>
+  <node package="com.marspro.meizhi" content-desc="Licht 1&#10;Manueller Modus&#10;OFF" bounds="[1,2][3,4]"/>
+  <node package="anderes.programm" content-desc="Fremd"/>
+  <node package="com.marspro.meizhi" password="true" text="Fremdfeld"/>
+</hierarchy>

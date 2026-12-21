@@ -1,0 +1,58 @@
+# Example configuration for ble_bridge.py. Copy to /etc/icontrol/bridge.conf and adjust.
+# Comments must be on their own line, never after a value. A password may contain ; # and %.
+# If the file contains a password, the service refuses to start while group or others can read it (chmod 600).
+# Booleans: true, yes, on, 1 or false, no, off, 0.
+
+[controller]
+# Public BLE address of your own controller
+address = 00:00:00:00:00:01
+# Exact device ID of your own controller
+device_id = OWN_DEVICE_ID
+adapter = hci0
+# Two lines: key, IV. Readable by the owner only. If omitted, ICONTROL_BLE_KEY and ICONTROL_BLE_IV are used.
+key_file = /etc/icontrol/ble.key
+
+[mqtt]
+host = mqtt.example
+port = 1883
+username = icontrol
+# Either put the password here or into a separate file with mode 600. Not both.
+# password = CHANGE_ME
+# password_file = /etc/icontrol/mqtt.password
+# TLS with the system certificate authorities. Use tls_ca for your own CA. The usual TLS port is 8883.
+tls = no
+# tls_ca = /etc/icontrol/ca.pem
+# Topics: <prefix>/<device_id>/status, state, system, config, result and set/#
+prefix = icontrol
+discovery_prefix = homeassistant
+
+[devices]
+# Outlets that Home Assistant may switch (O1 to O4, comma-separated). Empty: no outlet is switchable.
+# Each of these outlets also gets an operating mode selector (Manual or Timer).
+switchable_outlets = O4
+# Light output 1 as a switch and manual level
+light_switchable = yes
+# Outlets whose timer window (start and end) Home Assistant may change (O1 to O4). Empty: none.
+# The text entities outlet_o3_timer_start and outlet_o3_timer_end only exist if exactly one timer phase is active and it
+# applies to all weekdays (weekmask 127). Independent of switchable_outlets. Example: grow lamp on O3.
+# schedule_outlets = O3
+# Bus devices whose enable flag (mOnOff) Home Assistant may switch: fan, humidifier, dehumidifier. Empty: none.
+# The dehumidifier additionally gets a Low/High selector (mLevel). The exhaust fan is never switchable (permanent power, bus supply).
+# Stage 3, not yet acceptance-tested on the device: that mOnOff and mLevel work like this on these devices is an unverified assumption.
+# switchable_devices = dehumidifier
+# Display names of the outlets in Home Assistant (O1:Name, comma-separated, 1 to 32 letters, digits, spaces
+# or hyphens). Topics, unique_id and fields stay unchanged.
+# outlet_names = O1:Dehumidifier, O2:Humidifier, O3:Lamp, O4:Fan
+# Devices without entities in Home Assistant: fan, light1, light2, humidifier, dehumidifier, exhaust. The fields in the topics
+# remain. A device must not be listed in switchable_devices at the same time, and light1 must not be hidden while
+# light_switchable is on. light1 hides the entities light1_level, light1 and light1_manual_level.
+# hidden = light2
+# How often the stored configuration is re-read (10 to 86400 s)
+config_interval_s = 300
+
+# Optional timing values. The defaults are the production values and are almost always sufficient.
+# [advanced]
+# watchdog_s = 45
+# backoff_min_s = 5
+# backoff_max_s = 60
+# write_interval_s = 1
